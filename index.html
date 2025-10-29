@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Básico</title>
+    <style>
+      :root{--bg:#f7f7f9;--card:#fff;--accent:#0077cc;--text:#222}
+      *{box-sizing:border-box}
+      body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,\"Helvetica Neue\",Arial;color:var(--text);background:var(--bg);line-height:1.4}
+      header{background:linear-gradient(90deg,#fff 0%,#eef6ff 100%);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 rgba(0,0,0,0.05)}
+      header h1{font-size:1.125rem;margin:0}
+      nav a{margin-left:1rem;color:var(--accent);text-decoration:none;font-weight:600}
+      main{max-width:900px;margin:2rem auto;padding:0 1rem}
+      .card{background:var(--card);padding:1.25rem;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,40,0.06)}
+      .hero{display:grid;gap:1rem;grid-template-columns:1fr auto;align-items:center}
+      .hero h2{margin:0 0 .25rem 0}
+      .buttons{display:flex;gap:.5rem}
+      button{border:0;background:var(--accent);color:white;padding:.6rem .9rem;border-radius:8px;font-weight:700;cursor:pointer}
+      footer{text-align:center;padding:2rem 1rem;color:#666;font-size:.9rem}
+      /* responsividade */
+      @media (max-width:600px){.hero{grid-template-columns:1fr}nav a{margin-left:.5rem}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Meu Site Básico</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card hero">
+        <div>
+          <h2>Bem-vindo(a) — exemplo de HTML simples</h2>
+          <p>Este é um modelo básico em HTML/CSS com um pouco de interatividade em JavaScript. Use-o como ponto de partida para seus projetos.</p>
+          <div class="buttons">
+            <button id="cta">Clique aqui</button>
+            <button id="toggle">Alternar tema</button>
+          </div>
+        </div>
+        <img src="https://via.placeholder.com/180x120.png?text=Imagem" alt="Imagem exemplo" style="border-radius:8px;object-fit:cover">
+      </section>
+
+      <section id="sobre" class="card" style="margin-top:1rem">
+        <h3>Sobre</h3>
+        <p>Se preferir, substitua este conteúdo por informações reais sobre seu projeto, portfólio ou empresa.</p>
+      </section>
+
+      <section id="contato" class="card" style="margin-top:1rem">
+        <h3>Contato</h3>
+        <form onsubmit="event.preventDefault();alert('Formulário enviado (exemplo)');">
+          <label style="display:block;margin-bottom:.5rem">Nome<input required placeholder="Seu nome" style="width:100%;padding:.5rem;margin-top:.25rem;border-radius:6px;border:1px solid #ddd"></label>
+          <label style="display:block;margin-bottom:.5rem">Mensagem<textarea required placeholder="Escreva uma mensagem" style="width:100%;padding:.5rem;margin-top:.25rem;border-radius:6px;border:1px solid #ddd"></textarea></label>
+          <button type="submit">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      Feito com ❤️ — Modelo HTML básico
+    </footer>
+
+    <script>
+      const cta = document.getElementById('cta');
+      const toggle = document.getElementById('toggle');
+
+      cta.addEventListener('click', ()=>{
+        alert('Obrigado por clicar! (exemplo)');
+      });
+
+      toggle.addEventListener('click', ()=>{
+        const isDark = document.documentElement.style.getPropertyValue('--bg') === '#0f1720';
+        if(!isDark){
+          document.documentElement.style.setProperty('--bg','#0f1720');
+          document.documentElement.style.setProperty('--card','#0b1220');
+          document.documentElement.style.setProperty('--text','#e6eef8');
+          document.documentElement.style.setProperty('--accent','#6cb4ff');
+        } else {
+          document.documentElement.style.setProperty('--bg','#f7f7f9');
+          document.documentElement.style.setProperty('--card','#fff');
+          document.documentElement.style.setProperty('--text','#222');
+          document.documentElement.style.setProperty('--accent','#0077cc');
+        }
+      });
+    </script>
+  </body>
+</html>
